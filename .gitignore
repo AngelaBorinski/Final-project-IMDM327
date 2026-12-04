@@ -112,3 +112,12 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+.claude/skills/hz-meta-xr-operator-coordinates/SKILL.md
+.claude/skills/hz-meta-xr-operator-grabbed-objects/SKILL.md
+.claude/skills/hz-meta-xr-operator-hand-tracking/SKILL.md
+.claude/skills/hz-meta-xr-operator-interaction-grab/SKILL.md
+.claude/skills/hz-meta-xr-operator-interaction-poke/SKILL.md
+.claude/skills/hz-meta-xr-operator-unity-cli-workflow/SKILL.md
+.claude/skills/hz-meta-xr-operator-unity-meta-quest/SKILL.md
+.claude/skills/hz-meta-xr-operator-unity-test-mechanics/SKILL.md
+.claude/skills/hz-meta-xr-operator/SKILL.md
