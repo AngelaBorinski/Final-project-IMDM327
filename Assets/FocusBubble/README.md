@@ -18,6 +18,11 @@ If the plushy models look pink: **Focus Bubble > Fix Plushy Materials** (the set
    The companion sits a little to the right, within view, facing the user. It goes on a scanned table when the
    scene has MR Utility Kit and a room scan; otherwise at a typical seated desk height (Desk Below Eyes).
 
+4. **Focus space**: after onboarding, a light teal ring appears around the user at desk height. Point at it and
+   press **A / X** (it brightens), push the thumbstick **up / down** to move it out / in, then **A / X** again to set
+   it. A soft panel fades in along the ring and blocks out the room beyond the desk space. The app's own UI
+   (menu, companion, pointer) always draws in front of the panel. Setup: **Focus Bubble > Add Desk Boundary**.
+
 ## Controls (several ways to do each thing)
 | Action | Quest controllers | Editor, no headset |
 |---|---|---|

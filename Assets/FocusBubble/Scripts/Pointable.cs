@@ -3,6 +3,12 @@ using UnityEngine;
 
 namespace FocusBubble
 {
+    /// <summary>Something a knob adjusts with the thumbstick.</summary>
+    public interface IAdjustable
+    {
+        void Adjust(Vector2 stick, float dt);
+    }
+
     public enum PointableKind
     {
         /// <summary>Clicked with A / X, or by pressing and releasing grip / trigger on it.</summary>
@@ -33,6 +39,10 @@ namespace FocusBubble
         [NonSerialized] public IMovable menu;
         [Tooltip("For volume knobs.")]
         public VolumeSlider slider;
+        /// <summary>For other knobs (the desk boundary ring): gets the whole thumbstick while adjusting.</summary>
+        [NonSerialized] public IAdjustable adjustable;
+        [Tooltip("Off for things that draw their own highlight (the boundary ring).")]
+        public bool showOutline = true;
         [Tooltip("Gap between the target and its outline, in metres.")]
         public float outlinePadding = 0.004f;
         public int outlineSortingOrder = 50;
@@ -41,6 +51,8 @@ namespace FocusBubble
         [Range(0f, 1f)] public float fade = 1f;
 
         public event Action Clicked;
+        /// <summary>A knob stopped being adjusted (A / X pressed again, or grip / trigger released).</summary>
+        public event Action AdjustEnded;
 
         public bool IsActive => activeCount > 0 || flash > 0f;
         /// <summary>True while a pointer is on this (this frame or the last).</summary>
@@ -62,12 +74,20 @@ namespace FocusBubble
         public void ClearActive() => activeCount = 0;
         public void Flash() => flash = 0.25f;
         public void Click() => Clicked?.Invoke();
+        public void EndAdjust() => AdjustEnded?.Invoke();
+
+        /// <summary>Feeds the thumbstick to whatever this knob adjusts.</summary>
+        public void Adjust(Vector2 stick, float dt)
+        {
+            if (slider != null) slider.Adjust(stick.x, dt);
+            adjustable?.Adjust(stick, dt);
+        }
 
         void LateUpdate()
         {
             if (flash > 0f) flash -= Time.unscaledDeltaTime;
             bool hovered = hoverFrame >= Time.frameCount - 1 && CanPoint;
-            bool show = (IsActive || hovered) && OutlineSprite != null && fade > 0.01f && isActiveAndEnabled;
+            bool show = showOutline && (IsActive || hovered) && OutlineSprite != null && fade > 0.01f && isActiveAndEnabled;
 
             if (!show)
             {

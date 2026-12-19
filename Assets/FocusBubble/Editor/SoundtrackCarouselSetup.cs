@@ -99,6 +99,7 @@ namespace FocusBubble.EditorTools
             menu.maskSprite = Load<Sprite>(MaskSquare);
 
             menu.companions = BuildCompanions(root.transform, onboarding);
+            BuildBoundary(root.transform, onboarding, menu.companions);
 
             EditorSceneManager.MarkSceneDirty(root.scene);
             Selection.activeGameObject = root;
@@ -130,6 +131,36 @@ namespace FocusBubble.EditorTools
                 cm.options[i] = new CompanionOption { displayName = a, card = Load<Sprite>(CompanionCard(i)), prefab = prefab };
             }
             return cm;
+        }
+
+        /// <summary>Adds (or rebuilds) the desk boundary ring and focus panel under the Soundtrack System.</summary>
+        static DeskBoundary BuildBoundary(Transform root, SoundtrackCarousel onboarding, CompanionManager companions)
+        {
+            var old = root.GetComponentInChildren<DeskBoundary>(true);
+            if (old != null) Undo.DestroyObjectImmediate(old.gameObject);
+            var go = new GameObject("Desk Boundary");
+            Undo.RegisterCreatedObjectUndo(go, "Set Up Desk Boundary");
+            go.transform.SetParent(root, false);
+            var b = go.AddComponent<DeskBoundary>();
+            b.onboarding = onboarding;
+            b.companions = companions;
+            return b;
+        }
+
+        [MenuItem("Focus Bubble/Add Desk Boundary (focus panel) to Existing Setup")]
+        static void AddBoundary()
+        {
+            var manager = Object.FindFirstObjectByType<SoundtrackManager>(FindObjectsInactive.Include);
+            if (manager == null)
+            {
+                EditorUtility.DisplayDialog("Focus Bubble", "No Soundtrack System in the scene. Use \"Set Up Soundtrack UI (rebuild)\" instead.", "OK");
+                return;
+            }
+            var b = BuildBoundary(manager.transform, manager.GetComponentInChildren<SoundtrackCarousel>(true),
+                                  manager.GetComponentInChildren<CompanionManager>(true));
+            EditorSceneManager.MarkSceneDirty(manager.gameObject.scene);
+            Selection.activeGameObject = b.gameObject;
+            Debug.Log("[Focus Bubble] Desk boundary added. Save the scene (Ctrl+S), then press Play.");
         }
 
         [MenuItem("Focus Bubble/Add Desk Companions to Existing Menu")]

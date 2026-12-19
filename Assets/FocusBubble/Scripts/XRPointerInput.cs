@@ -14,6 +14,8 @@ namespace FocusBubble
     ///    or point + hold grip / trigger, thumbstick left / right, release to stop.
     ///  - Move the side menu: point at it, hold grip / trigger (the menu lights up) and use the thumbstick;
     ///    release to drop it. Nothing else ever moves the menu.
+    ///  - Desk boundary ring: point at it + A / X, thumbstick up / down moves it out / in, A / X again sets it
+    ///    (or hold grip / trigger, thumbstick, release).
     ///  - Move the desk companion the same way: point at it, hold grip / trigger, thumbstick left / right
     ///    slides it sideways, up / down pushes it away / pulls it closer.
     /// Editor without a headset: the mouse points; left mouse = grip / trigger, E = A / X,
@@ -159,11 +161,13 @@ namespace FocusBubble
             // 1) A knob toggled on with A / X: thumbstick adjusts, A / X again stops.
             if (h.stickyKnob != null)
             {
-                if (h.stickyKnob.slider != null) h.stickyKnob.slider.Adjust(stick.x, dt);
+                h.stickyKnob.Adjust(stick, dt);
                 if (face || !h.stickyKnob.CanPoint)
                 {
-                    h.stickyKnob.SetActive(false);
+                    Pointable k = h.stickyKnob;
+                    k.SetActive(false);
                     h.stickyKnob = null;
+                    k.EndAdjust();
                 }
                 return;
             }
@@ -174,7 +178,7 @@ namespace FocusBubble
                 Pointable p = h.held;
                 if (p.kind == PointableKind.Knob)
                 {
-                    if (p.slider != null) p.slider.Adjust(stick.x, dt);
+                    p.Adjust(stick, dt);
                 }
                 else if (p.menu != null)
                 {
@@ -200,6 +204,7 @@ namespace FocusBubble
                     {
                         if (p.kind == PointableKind.Button && hit == p && p.CanPoint) p.Click();
                         p.SetActive(false);
+                        if (p.kind == PointableKind.Knob) p.EndAdjust();
                     }
                     h.held = null;
                 }

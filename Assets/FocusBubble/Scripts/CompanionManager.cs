@@ -61,6 +61,9 @@ namespace FocusBubble
         public int CurrentIndex { get; private set; } = -1;
         public event Action<int> CompanionChanged;
 
+        /// <summary>Height of the desk surface the companion sits on (estimated until it has been placed).</summary>
+        public float DeskHeight => spot != null ? spot.position.y : Head().y - deskBelowEyes;
+
         Transform spot;            // where the companion sits; faces the user
         BoxCollider spotBox;
         Pointable handle;
