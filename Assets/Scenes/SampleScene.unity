@@ -1832,6 +1832,8 @@ MonoBehaviour:
   panelAboveEyes: 1.2
   fadeSeconds: 1.2
   occlusionMaterial: {fileID: 2100000, guid: bfa615be8a3ea034da8b899894af1ca9, type: 2}
+  handCutout: 1
+  handCutoutRadius: 0.16
   showHint: 1
 --- !u!1 &2116340627
 GameObject:
