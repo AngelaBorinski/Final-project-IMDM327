@@ -6,3 +6,4 @@ https://docs.google.com/document/d/1AeWJRr5FqvnP_xJPba1J1EQDejGR1SWKMqb_pTRm57U/
 <img width="1080" height="2340" alt="Screenshot_20261218_163544_Photos" src="https://github.com/user-attachments/assets/adde02df-1666-443f-8f58-c78d4d293977" />
 https://github.com/user-attachments/assets/678e20ba-1c09-48dc-b5c3-f643eeccddad
 
+tools used: Unity editor, Meta XR Core SDK, Meta MR Utility Kit, OpenXR with the Unity OpenXR Meta package, depth API, Figma for UI elements, Claude AI
